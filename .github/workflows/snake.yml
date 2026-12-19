@@ -1,0 +1,26 @@
+name: github snake
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            github-snake.svg?palette=github-dark&color_snake=2ea043&color_background=0d1117
+
+      - uses: EndBug/add-and-commit@v9
+        with:
+          add: github-snake.svg
+          message: "chore: update contribution snake"
