@@ -1,0 +1,44 @@
+name: Update profile
+
+on:
+  schedule:
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/update-profile.mjs"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Regenerate stats + activity
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: joshua-shane
+        run: node scripts/update-profile.mjs
+
+      - name: Commit changes (only if any)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain assets/stats-dark.svg assets/stats-light.svg README.md)" ]; then
+            git add assets/stats-dark.svg assets/stats-light.svg README.md
+            git commit -m "chore: refresh profile stats + activity [skip ci]"
+            git push
+          else
+            echo "No changes."
+          fi
