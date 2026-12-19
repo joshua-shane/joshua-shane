@@ -27,8 +27,9 @@ jobs:
 
       - name: Regenerate stats + activity
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_USER: joshua-shane
-          # Optional: add a repo secret PROFILE_TOKEN (classic PAT, public_repo) to raise API rate limits.
+          # Optional: add a repo secret PROFILE_TOKEN (classic PAT, public_repo) to also count private work.
           PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
         run: node scripts/update-profile.mjs
 
