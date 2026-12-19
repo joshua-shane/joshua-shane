@@ -1,38 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="250" viewBox="0 0 1000 250" role="img" aria-labelledby="t d">
   <title id="t">GitHub statistics</title>
-  <desc id="d">13 public repositories, 71 commits, 3 core languages. Language share: TypeScript 60%, JavaScript 20%, Python 20%.</desc>
-  <defs>
-    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6366f1"/><stop offset=".5" stop-color="#22d3ee"/><stop offset="1" stop-color="#d946ef"/></linearGradient>
-    <style>
-      .n{font-family:-apple-system,'SF Pro Display',Inter,Helvetica,Arial,sans-serif}
-      .big{fill:#f5f5f7;font-size:46px;font-weight:600}
-      .cap{fill:#a1a1aa;font-size:15px;letter-spacing:2px}
-      .lbl{fill:#d4d4d8;font-size:17px}
-      .pct{fill:#a1a1aa;font-size:15px}
-      .bar{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);animation:grow 1.6s cubic-bezier(.2,.7,.2,1) forwards}
-      .b2{animation-delay:.25s}.b3{animation-delay:.5s}
-      @keyframes grow{to{transform:scaleX(1)}}
-      @media (prefers-reduced-motion: reduce){.bar{transform:scaleX(1);animation:none}}
-    </style>
+  <desc id="d">13 public repositories, 71 commits, 1 star.</desc>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset=".5" stop-color="#22d3ee"/><stop offset="1" stop-color="#d946ef"/></linearGradient>
+    <style>text{font-family:-apple-system,'SF Pro Display',Inter,Helvetica,Arial,sans-serif}
+      .arc{stroke-dashoffset:var(--to);animation:draw 1.6s cubic-bezier(.2,.7,.2,1) both}
+      @keyframes draw{from{stroke-dashoffset:var(--from)}to{stroke-dashoffset:var(--to)}}
+      @media (prefers-reduced-motion: reduce){.arc{animation:none}}</style>
   </defs>
-  <rect x="8" y="8" width="984" height="324" rx="28" fill="#ffffff" fill-opacity=".04" stroke="#ffffff" stroke-opacity=".10"/>
-  <g class="n" text-anchor="middle">
-    <text class="big" x="200" y="100">13</text><text class="cap" x="200" y="132">REPOSITORIES</text>
-    <text class="big" x="500" y="100">71</text><text class="cap" x="500" y="132">COMMITS</text>
-    <text class="big" x="800" y="100">3</text><text class="cap" x="800" y="132">CORE LANGUAGES</text>
+  <g transform="translate(200,120)">
+    <circle r="52" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="10"/>
+    <circle class="arc" r="52" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round"
+      stroke-dasharray="326.7" style="--from:326.7;--to:94.8" transform="rotate(-90)"/>
+    <text y="10" text-anchor="middle" fill="#f5f5f7" font-size="34" font-weight="600">71</text>
+    <text y="92" text-anchor="middle" fill="#a1a1aa" font-size="14" letter-spacing="2">COMMITS</text>
   </g>
-  <g class="n">
-    <text class="lbl" x="120" y="212">TypeScript</text>
-    <rect x="260" y="200" width="560" height="14" rx="7" fill="#ffffff" fill-opacity=".08"/>
-    <rect class="bar b1" x="260" y="200" width="336" height="14" rx="7" fill="url(#bar)"/>
-    <text class="pct" x="900" y="212" text-anchor="end">60%</text>
-    <text class="lbl" x="120" y="256">JavaScript</text>
-    <rect x="260" y="244" width="560" height="14" rx="7" fill="#ffffff" fill-opacity=".08"/>
-    <rect class="bar b2" x="260" y="244" width="112" height="14" rx="7" fill="url(#bar)"/>
-    <text class="pct" x="900" y="256" text-anchor="end">20%</text>
-    <text class="lbl" x="120" y="300">Python</text>
-    <rect x="260" y="288" width="560" height="14" rx="7" fill="#ffffff" fill-opacity=".08"/>
-    <rect class="bar b3" x="260" y="288" width="112" height="14" rx="7" fill="url(#bar)"/>
-    <text class="pct" x="900" y="300" text-anchor="end">20%</text>
+  <g transform="translate(500,120)">
+    <circle r="52" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="10"/>
+    <circle class="arc" r="52" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round"
+      stroke-dasharray="326.7" style="--from:326.7;--to:114.4" transform="rotate(-90)"/>
+    <text y="10" text-anchor="middle" fill="#f5f5f7" font-size="34" font-weight="600">13</text>
+    <text y="92" text-anchor="middle" fill="#a1a1aa" font-size="14" letter-spacing="2">REPOSITORIES</text>
+  </g>
+  <g transform="translate(800,120)">
+    <circle r="52" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="10"/>
+    <circle class="arc" r="52" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round"
+      stroke-dasharray="326.7" style="--from:326.7;--to:294.1" transform="rotate(-90)"/>
+    <text y="10" text-anchor="middle" fill="#f5f5f7" font-size="34" font-weight="600">1</text>
+    <text y="92" text-anchor="middle" fill="#a1a1aa" font-size="14" letter-spacing="2">STARS</text>
   </g>
 </svg>
