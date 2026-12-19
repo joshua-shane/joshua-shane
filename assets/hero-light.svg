@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="t d">
   <title id="t">Joshua Shane — Cybersecurity and Fintech</title>
-  <desc id="d">A calm liquid gradient hero with the name Joshua Shane and the tagline: Cybersecurity and AI developer building practical, privacy-first security tools.</desc>
+  <desc id="d">A calm liquid gradient hero. The name Joshua Shane fades in over a drifting cyan-and-violet network glow, with the tagline: Cybersecurity and AI developer building practical, privacy-first security tools.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef0f6"/>
@@ -12,30 +12,30 @@
       <stop offset="0" stop-color="#1d1d1f"/><stop offset="1" stop-color="#4338ca"/>
     </linearGradient>
     <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="46"/></filter>
-    <style>
-      .n{font-family:-apple-system,'SF Pro Display',Inter,Helvetica,Arial,sans-serif}
-      .blob{filter:url(#soft);transform-box:fill-box;transform-origin:center}
-      .d1{animation:drift1 20s ease-in-out infinite}
-      .d2{animation:drift2 24s ease-in-out infinite}
-      .d3{animation:drift3 18s ease-in-out infinite}
-      .fade{animation:fade 2.4s ease-out both}
-      .fade2{animation:fade 2.4s .5s ease-out both}
-      @keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(70px,-26px) scale(1.08)}}
-      @keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-60px,30px) scale(1.12)}}
-      @keyframes drift3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,40px) scale(.94)}}
-      @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-      @media (prefers-reduced-motion: reduce){.d1,.d2,.d3,.fade,.fade2{animation:none}}
-    </style>
+    <filter id="nameGlow" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
   <rect width="1200" height="400" rx="28" fill="url(#bg)"/>
-  <g>
-    <circle class="blob d1" cx="360" cy="150" r="200" fill="url(#b1)"/>
-    <circle class="blob d2" cx="820" cy="260" r="230" fill="url(#b2)"/>
-    <circle class="blob d3" cx="640" cy="120" r="170" fill="url(#b3)"/>
+  <g filter="url(#soft)">
+    <circle cx="360" cy="150" r="200" fill="url(#b1)">
+      <animateTransform attributeName="transform" type="translate" values="0 0;70 -26;0 0" keyTimes="0;.5;1" dur="20s" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="820" cy="260" r="230" fill="url(#b2)">
+      <animateTransform attributeName="transform" type="translate" values="0 0;-60 30;0 0" keyTimes="0;.5;1" dur="24s" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="640" cy="120" r="170" fill="url(#b3)">
+      <animateTransform attributeName="transform" type="translate" values="0 0;40 40;0 0" keyTimes="0;.5;1" dur="18s" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1" repeatCount="indefinite"/>
+    </circle>
   </g>
-  <g class="n" text-anchor="middle">
-    <text class="fade" x="600" y="150" fill="#6e6e73" font-size="20" letter-spacing="7">CYBERSECURITY &#215; FINTECH</text>
-    <text class="fade" x="600" y="230" fill="url(#name)" font-size="88" font-weight="600" letter-spacing="-1.5">Joshua Shane</text>
-    <text class="fade2" x="600" y="286" fill="#48484a" font-size="22" font-weight="400">Cybersecurity &amp; AI developer building practical, privacy-first security tools.</text>
+  <g font-family="-apple-system,'SF Pro Display',Inter,Helvetica,Arial,sans-serif" text-anchor="middle">
+    <text x="600" y="150" fill="#6e6e73" font-size="20" letter-spacing="7" opacity="0">CYBERSECURITY &#215; FINTECH
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="12s" calcMode="spline" keySplines=".3 0 .2 1;0 0 1 1;.4 0 .6 1" repeatCount="indefinite"/>
+    </text>
+    <text x="600" y="230" fill="url(#name)" font-size="88" font-weight="600" letter-spacing="-1.5" filter="url(#nameGlow)" opacity="0">Joshua Shane
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.05;.22;.82;1" dur="12s" calcMode="spline" keySplines="0 0 1 1;.25 0 .2 1;0 0 1 1;.4 0 .6 1" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 12;0 0;0 0;0 0" keyTimes="0;.22;.82;1" dur="12s" calcMode="spline" keySplines=".2 .8 .2 1;0 0 1 1;0 0 1 1" repeatCount="indefinite"/>
+    </text>
+    <text x="600" y="286" fill="#48484a" font-size="22" font-weight="400" opacity="0">Cybersecurity &amp; AI developer building practical, privacy-first security tools.
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.24;.4;.85;1" dur="12s" calcMode="spline" keySplines="0 0 1 1;.25 0 .2 1;0 0 1 1;.4 0 .6 1" repeatCount="indefinite"/>
+    </text>
   </g>
 </svg>
