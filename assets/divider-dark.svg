@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="48" viewBox="0 0 1200 48" role="img" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="w" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6366f1" stop-opacity="0"/><stop offset=".5" stop-color="#22d3ee"/><stop offset="1" stop-color="#d946ef" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="c"><rect width="1200" height="48"/></clipPath>
+    <style>
+      .wave{animation:flow 18s linear infinite}
+      @keyframes flow{from{transform:translateX(0)}to{transform:translateX(-240px)}}
+      @media (prefers-reduced-motion: reduce){.wave{animation:none}}
+    </style>
+  </defs>
+  <g clip-path="url(#c)">
+    <path class="wave" fill="none" stroke="url(#w)" stroke-width="2.5" stroke-linecap="round"
+      d="M -240 24 Q -180 10 -120 24 T 0 24 T 120 24 T 240 24 T 360 24 T 480 24 T 600 24 T 720 24 T 840 24 T 960 24 T 1080 24 T 1200 24 T 1320 24 T 1440 24"/>
+  </g>
+</svg>
