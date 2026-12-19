@@ -3,12 +3,12 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-  <img src="assets/hero-light.svg" width="100%" alt="Joshua Shane — Cybersecurity × Fintech. Building calm, secure software for the systems that move money."/>
+  <img src="assets/hero-light.svg" width="100%" alt="Joshua Shane — Cybersecurity × Fintech. Cybersecurity and AI developer building practical, privacy-first security tools."/>
 </picture>
 
 </div>
 
-I'm **Joshua Shane** — a cybersecurity and fintech enthusiast. I build calm, dependable software for the systems that move money: original security tooling, explainable fraud detection, and privacy-first prototypes — tested, deterministic, and CI-ready.
+I'm **Joshua Shane** — a cybersecurity enthusiast &amp; AI developer building practical, privacy-first security tools, with a focus on fintech and digital payment security: original security tooling, explainable fraud detection, and privacy-first prototypes — tested, deterministic, and CI-ready.
 
 <div align="center">
 
