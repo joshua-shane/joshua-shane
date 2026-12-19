@@ -1,11 +1,10 @@
 // Regenerate profile stats SVGs + latest-activity block from the GitHub API.
 // Dependency-free (Node 18+ global fetch). Uses only api.github.com.
-// GITHUB_TOKEN is optional (raises rate limits); all data shown is public.
+// Public data only: the ephemeral Actions GITHUB_TOKEN is repo-scoped and 404s on
+// sibling repos, so it is intentionally NOT used. Optionally set PROFILE_TOKEN (a PAT)
+// to raise rate limits; unauthenticated (~60 req/hr) is enough for one run.
 const USER = process.env.PROFILE_USER || "joshua-shane";
 const API = process.env.GITHUB_API_URL || "https://api.github.com";
-// Public data only. The ephemeral Actions GITHUB_TOKEN is repo-scoped and 404s on
-// sibling repos, so it is intentionally NOT used here. Optionally set PROFILE_TOKEN
-// (a PAT) to raise rate limits; unauthenticated (~60 req/hr) is enough for one run.
 const TOKEN = process.env.PROFILE_TOKEN || "";
 const H = {
   "User-Agent": "profile-updater",
@@ -18,7 +17,6 @@ const get = async (path) => {
   return res;
 };
 
-// public repos (profile repo excluded)
 const repos = (await (await get(`/users/${USER}/repos?per_page=100&type=public&sort=pushed`)).json())
   .filter((r) => r.name !== USER && !r.fork);
 
@@ -27,11 +25,9 @@ const langBytes = {};
 for (const r of repos) {
   stars += r.stargazers_count;
   forks += r.forks_count;
-  // commit count via Link header last page; tolerate per-repo API hiccups
   try {
     const c = await get(`/repos/${r.full_name}/commits?per_page=1`);
-    const link = c.headers.get("link") || "";
-    const last = link.match(/page=(\d+)>; rel="last"/);
+    const last = (c.headers.get("link") || "").match(/page=(\d+)>; rel="last"/);
     commits += last ? Number(last[1]) : 0;
     const langs = await (await get(`/repos/${r.full_name}/languages`)).json();
     for (const [k, v] of Object.entries(langs)) langBytes[k] = (langBytes[k] || 0) + v;
@@ -40,52 +36,39 @@ for (const r of repos) {
   }
 }
 
-const top = Object.entries(langBytes).sort((a, b) => b[1] - a[1]).slice(0, 3);
-const total = top.reduce((s, [, v]) => s + v, 0) || 1;
-const bars = top.map(([name, v]) => ({ name, pct: Math.round((v / total) * 100) }));
+const R = 52, C = 2 * Math.PI * R;
+const ring = (cx, value, maxRef, label, theme) => {
+  const frac = Math.max(0.06, Math.min(value / maxRef, 1));
+  const off = (C * (1 - frac)).toFixed(1);
+  const track = theme === "dark" ? `stroke="#ffffff" stroke-opacity=".10"` : `stroke="#000000" stroke-opacity=".08"`;
+  const numFill = theme === "dark" ? "#f5f5f7" : "#1d1d1f";
+  const labFill = theme === "dark" ? "#a1a1aa" : "#6e6e73";
+  return `  <g transform="translate(${cx},120)">
+    <circle r="${R}" fill="none" ${track} stroke-width="10"/>
+    <circle class="arc" r="${R}" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round"
+      stroke-dasharray="${C.toFixed(1)}" style="--from:${C.toFixed(1)};--to:${off}" transform="rotate(-90)"/>
+    <text y="10" text-anchor="middle" fill="${numFill}" font-size="34" font-weight="600">${value}</text>
+    <text y="92" text-anchor="middle" fill="${labFill}" font-size="14" letter-spacing="2">${label}</text>
+  </g>`;
+};
 
 const svg = (theme) => {
-  const c = theme === "dark"
-    ? { card: `fill="#ffffff" fill-opacity=".04" stroke="#ffffff" stroke-opacity=".10"`, big: "#f5f5f7", cap: "#a1a1aa", lbl: "#d4d4d8", pct: "#a1a1aa", track: `fill="#ffffff" fill-opacity=".08"`, g: "#6366f1|#22d3ee|#d946ef" }
-    : { card: `fill="#ffffff" fill-opacity=".7" stroke="#000000" stroke-opacity=".06"`, big: "#1d1d1f", cap: "#6e6e73", lbl: "#3a3a3c", pct: "#6e6e73", track: `fill="#000000" fill-opacity=".06"`, g: "#6366f1|#0891b2|#c026d3" };
-  const [g0, g1, g2] = c.g.split("|");
-  const maxW = 560;
-  const rows = bars.map((b, i) => {
-    const y = 200 + i * 44;
-    const w = Math.max(8, Math.round((b.pct / 100) * maxW));
-    return `    <text class="lbl" x="120" y="${y + 12}">${b.name}</text>
-    <rect x="260" y="${y}" width="${maxW}" height="14" rx="7" ${c.track}/>
-    <rect class="bar b${i + 1}" x="260" y="${y}" width="${w}" height="14" rx="7" fill="url(#bar)"/>
-    <text class="pct" x="900" y="${y + 12}" text-anchor="end">${b.pct}%</text>`;
-  }).join("\n");
-  const langNames = bars.map((b) => b.name).join(", ");
-  const desc = `${repos.length} public repositories, ${commits} commits, ${bars.length} core languages. Language share: ${bars.map((b) => `${b.name} ${b.pct}%`).join(", ")}.`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340" role="img" aria-labelledby="t d">
+  const [g0, g1, g2] = theme === "dark" ? ["#6366f1", "#22d3ee", "#d946ef"] : ["#6366f1", "#0891b2", "#c026d3"];
+  const desc = `${repos.length} public repositories, ${commits} commits, ${stars} stars.`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="250" viewBox="0 0 1000 250" role="img" aria-labelledby="t d">
   <title id="t">GitHub statistics</title>
   <desc id="d">${desc}</desc>
-  <defs>
-    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${g0}"/><stop offset=".5" stop-color="${g1}"/><stop offset="1" stop-color="${g2}"/></linearGradient>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${g0}"/><stop offset=".5" stop-color="${g1}"/><stop offset="1" stop-color="${g2}"/></linearGradient>
     <style>
-      .n{font-family:-apple-system,'SF Pro Display',Inter,Helvetica,Arial,sans-serif}
-      .big{fill:${c.big};font-size:46px;font-weight:600}
-      .cap{fill:${c.cap};font-size:15px;letter-spacing:2px}
-      .lbl{fill:${c.lbl};font-size:17px}
-      .pct{fill:${c.pct};font-size:15px}
-      .bar{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);animation:grow 1.6s cubic-bezier(.2,.7,.2,1) forwards}
-      .b2{animation-delay:.25s}.b3{animation-delay:.5s}
-      @keyframes grow{to{transform:scaleX(1)}}
-      @media (prefers-reduced-motion: reduce){.bar{transform:scaleX(1);animation:none}}
+      text{font-family:-apple-system,'SF Pro Display',Inter,Helvetica,Arial,sans-serif}
+      .arc{stroke-dashoffset:var(--to);animation:draw 1.6s cubic-bezier(.2,.7,.2,1) both}
+      @keyframes draw{from{stroke-dashoffset:var(--from)}to{stroke-dashoffset:var(--to)}}
+      @media (prefers-reduced-motion: reduce){.arc{animation:none}}
     </style>
   </defs>
-  <rect x="8" y="8" width="984" height="324" rx="28" ${c.card}/>
-  <g class="n" text-anchor="middle">
-    <text class="big" x="200" y="100">${repos.length}</text><text class="cap" x="200" y="132">REPOSITORIES</text>
-    <text class="big" x="500" y="100">${commits}</text><text class="cap" x="500" y="132">COMMITS</text>
-    <text class="big" x="800" y="100">${bars.length}</text><text class="cap" x="800" y="132">CORE LANGUAGES</text>
-  </g>
-  <g class="n">
-${rows}
-  </g>
+${ring(200, commits, 100, "COMMITS", theme)}
+${ring(500, repos.length, 20, "REPOSITORIES", theme)}
+${ring(800, stars, 10, "STARS", theme)}
 </svg>
 `;
 };
@@ -94,7 +77,6 @@ const { writeFileSync, readFileSync } = await import("node:fs");
 writeFileSync("assets/stats-dark.svg", svg("dark"));
 writeFileSync("assets/stats-light.svg", svg("light"));
 
-// latest activity: 4 most recently pushed repos
 const recent = repos.slice(0, 4).map((r) => {
   const d = (r.pushed_at || "").slice(0, 10);
   return `- **[${r.name}](https://github.com/${r.full_name})** — ${r.language || "n/a"} · updated ${d}`;
@@ -106,4 +88,4 @@ try {
   if (next !== md) writeFileSync("README.md", next);
 } catch (e) { console.error("README update skipped:", e.message); }
 
-console.log(`stats: ${repos.length} repos, ${commits} commits, ${stars} stars, ${forks} forks, langs=${bars.map((b) => `${b.name} ${b.pct}%`).join(", ")}`);
+console.log(`stats: ${repos.length} repos, ${commits} commits, ${stars} stars, ${forks} forks`);
