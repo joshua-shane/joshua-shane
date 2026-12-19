@@ -134,6 +134,6 @@ Currently exploring AI-powered detection and explainable automation for financia
 
 <div align="center">
 
-[LinkedIn](https://www.linkedin.com/in/joshua-shane-063bbb381/) &nbsp;·&nbsp; [GitHub](https://github.com/joshua-shane) &nbsp;·&nbsp; Kochi, Kerala, India
+[Portfolio](https://joshua-shane-3329rcqlvw6.qoder.website) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/joshua-shane-063bbb381/) &nbsp;·&nbsp; [GitHub](https://github.com/joshua-shane) &nbsp;·&nbsp; Kochi, Kerala, India
 
 </div>
