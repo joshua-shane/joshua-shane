@@ -35,6 +35,14 @@ Most of my work is **zero-runtime-dependency, deterministic security tooling** i
   </tr>
 </table>
 
+### Activity metrics
+
+<div align="center">
+
+![Metrics](https://raw.githubusercontent.com/joshua-shane/joshua-shane/main/metrics.svg)
+
+</div>
+
 ### Contribution heatmap
 
 <div align="center">
