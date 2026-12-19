@@ -95,10 +95,10 @@ Currently exploring AI-powered detection and explainable automation for financia
 ## Latest activity
 
 <!--ACTIVITY:START-->
-- **[vaultlite](https://github.com/joshua-shane/vaultlite)** — TypeScript · updated 2026-12-18
-- **[iac-guard](https://github.com/joshua-shane/iac-guard)** — TypeScript · updated 2026-12-18
-- **[risklens](https://github.com/joshua-shane/risklens)** — Python · updated 2026-12-19
-- **[secretguard](https://github.com/joshua-shane/secretguard)** — TypeScript · updated 2026-12-14
+- **[secops-pipeline](https://github.com/joshua-shane/secops-pipeline)** — TypeScript · updated 2026-12-19
+- **[diffguard](https://github.com/joshua-shane/diffguard)** — TypeScript · updated 2026-12-19
+- **[dep-gate](https://github.com/joshua-shane/dep-gate)** — TypeScript · updated 2026-12-19
+- **[rulescope](https://github.com/joshua-shane/rulescope)** — TypeScript · updated 2026-12-19
 <!--ACTIVITY:END-->
 
 ## Connect
