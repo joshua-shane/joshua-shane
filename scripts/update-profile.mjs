@@ -5,19 +5,25 @@
 // to raise rate limits; unauthenticated (~60 req/hr) is enough for one run.
 const USER = process.env.PROFILE_USER || "joshua-shane";
 const API = process.env.GITHUB_API_URL || "https://api.github.com";
-const TOKEN = process.env.PROFILE_TOKEN || "";
-const H = {
-  "User-Agent": "profile-updater",
-  "Accept": "application/vnd.github+json",
-  ...(TOKEN ? { "Authorization": `Bearer ${TOKEN}` } : {}),
+const PAT = process.env.PROFILE_TOKEN || "";        // optional PAT: unlocks sibling-repo reads at higher limits
+const ACTIONS = process.env.GITHUB_TOKEN || "";     // repo-scoped; fine for public user listing, NOT for sibling repos
+const base = { "User-Agent": "profile-updater", "Accept": "application/vnd.github+json" };
+const hdr = (tok) => ({ ...base, ...(tok ? { "Authorization": `Bearer ${tok}` } : {}) });
+// Listing (public user repos) works with any token and avoids the shared-IP 403.
+const getList = async (path) => {
+  const res = await fetch(`${API}${path}`, { headers: hdr(PAT || ACTIONS) });
+  if (!res.ok) throw new Error(`${res.status} ${path}`);
+  return res;
 };
-const get = async (path) => {
-  const res = await fetch(`${API}${path}`, { headers: H });
+// Sibling-repo commit/language reads: use a PAT if present, else unauthenticated
+// (the repo-scoped Actions token 404s on other repos). Failures are skipped gracefully.
+const getPub = async (path) => {
+  const res = await fetch(`${API}${path}`, { headers: hdr(PAT) });
   if (!res.ok) throw new Error(`${res.status} ${path}`);
   return res;
 };
 
-const repos = (await (await get(`/users/${USER}/repos?per_page=100&type=public&sort=pushed`)).json())
+const repos = (await (await getList(`/users/${USER}/repos?per_page=100&type=public&sort=pushed`)).json())
   .filter((r) => r.name !== USER && !r.fork);
 
 let stars = 0, forks = 0, commits = 0;
@@ -26,10 +32,10 @@ for (const r of repos) {
   stars += r.stargazers_count;
   forks += r.forks_count;
   try {
-    const c = await get(`/repos/${r.full_name}/commits?per_page=1`);
+    const c = await getPub(`/repos/${r.full_name}/commits?per_page=1`);
     const last = (c.headers.get("link") || "").match(/page=(\d+)>; rel="last"/);
     commits += last ? Number(last[1]) : 0;
-    const langs = await (await get(`/repos/${r.full_name}/languages`)).json();
+    const langs = await (await getPub(`/repos/${r.full_name}/languages`)).json();
     for (const [k, v] of Object.entries(langs)) langBytes[k] = (langBytes[k] || 0) + v;
   } catch (err) {
     console.error(`warn: skipped ${r.name}: ${err.message}`);
