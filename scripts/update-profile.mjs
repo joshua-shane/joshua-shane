@@ -27,13 +27,17 @@ const langBytes = {};
 for (const r of repos) {
   stars += r.stargazers_count;
   forks += r.forks_count;
-  // commit count via Link header last page
-  const c = await get(`/${r.full_name}/commits?per_page=1`);
-  const link = c.headers.get("link") || "";
-  const last = link.match(/page=(\d+)>; rel="last"/);
-  commits += last ? Number(last[1]) : 0;
-  const langs = await (await get(`/${r.full_name}/languages`)).json();
-  for (const [k, v] of Object.entries(langs)) langBytes[k] = (langBytes[k] || 0) + v;
+  // commit count via Link header last page; tolerate per-repo API hiccups
+  try {
+    const c = await get(`/repos/${r.full_name}/commits?per_page=1`);
+    const link = c.headers.get("link") || "";
+    const last = link.match(/page=(\d+)>; rel="last"/);
+    commits += last ? Number(last[1]) : 0;
+    const langs = await (await get(`/repos/${r.full_name}/languages`)).json();
+    for (const [k, v] of Object.entries(langs)) langBytes[k] = (langBytes[k] || 0) + v;
+  } catch (err) {
+    console.error(`warn: skipped ${r.name}: ${err.message}`);
+  }
 }
 
 const top = Object.entries(langBytes).sort((a, b) => b[1] - a[1]).slice(0, 3);
@@ -102,4 +106,4 @@ try {
   if (next !== md) writeFileSync("README.md", next);
 } catch (e) { console.error("README update skipped:", e.message); }
 
-console.log(`stats: ${repos.length} repos, ${commits} commits, ${stars} stars, ${forks} forks, langs=${langNames}`);
+console.log(`stats: ${repos.length} repos, ${commits} commits, ${stars} stars, ${forks} forks, langs=${bars.map((b) => `${b.name} ${b.pct}%`).join(", ")}`);
