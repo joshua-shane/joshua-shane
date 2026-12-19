@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="375" viewBox="0 0 1000 375" role="img" aria-labelledby="t d">
+  <title id="t">Featured projects</title>
+  <desc id="d">Six featured repositories: risklens, sbom-forge, rulescope, dep-gate, diffguard and secops-pipeline.</desc>
+  <style>text{font-family:-apple-system,'SF Pro Display',Inter,Helvetica,Arial,sans-serif}</style>
+  <rect width="1000" height="375" rx="0" fill="#ffffff" fill-opacity="0"/>
+  <g transform="translate(25,25)">
+    <rect width="300" height="150" rx="18" fill="#ffffff" fill-opacity=".85" stroke="#000000" stroke-opacity=".07"/>
+    <text x="22" y="42" fill="#1d1d1f" font-size="21" font-weight="600">risklens</text>
+    <text x="22" y="70" fill="#52525b" font-size="13.5">Explainable UPI fraud &amp; risk scoring</text>
+    <circle cx="27" cy="120" r="5.5" fill="#3572A5"/>
+    <text x="40" y="124" fill="#52525b" font-size="13">Python</text>
+    <rect x="150" y="106" width="128" height="26" rx="13" fill="#6366f1" fill-opacity=".10" stroke="#6366f1" stroke-opacity=".25"/>
+    <text x="214" y="123" fill="#4338ca" font-size="12" text-anchor="middle">SHAP · audit log</text>
+  </g>
+  <g transform="translate(350,25)">
+    <rect width="300" height="150" rx="18" fill="#ffffff" fill-opacity=".85" stroke="#000000" stroke-opacity=".07"/>
+    <text x="22" y="42" fill="#1d1d1f" font-size="21" font-weight="600">sbom-forge</text>
+    <text x="22" y="70" fill="#52525b" font-size="13.5">Deterministic SBOMs: CycloneDX, SPDX</text>
+    <circle cx="27" cy="120" r="5.5" fill="#3178C6"/>
+    <text x="40" y="124" fill="#52525b" font-size="13">TypeScript</text>
+    <rect x="150" y="106" width="128" height="26" rx="13" fill="#6366f1" fill-opacity=".10" stroke="#6366f1" stroke-opacity=".25"/>
+    <text x="214" y="123" fill="#4338ca" font-size="12" text-anchor="middle">7 ecosystems</text>
+  </g>
+  <g transform="translate(675,25)">
+    <rect width="300" height="150" rx="18" fill="#ffffff" fill-opacity=".85" stroke="#000000" stroke-opacity=".07"/>
+    <text x="22" y="42" fill="#1d1d1f" font-size="21" font-weight="600">rulescope</text>
+    <text x="22" y="70" fill="#52525b" font-size="13.5">Syntax-tree SAST on tree-sitter WASM</text>
+    <circle cx="27" cy="120" r="5.5" fill="#3178C6"/>
+    <text x="40" y="124" fill="#52525b" font-size="13">TypeScript</text>
+    <rect x="150" y="106" width="128" height="26" rx="13" fill="#6366f1" fill-opacity=".10" stroke="#6366f1" stroke-opacity=".25"/>
+    <text x="214" y="123" fill="#4338ca" font-size="12" text-anchor="middle">27 rules</text>
+  </g>
+  <g transform="translate(25,200)">
+    <rect width="300" height="150" rx="18" fill="#ffffff" fill-opacity=".85" stroke="#000000" stroke-opacity=".07"/>
+    <text x="22" y="42" fill="#1d1d1f" font-size="21" font-weight="600">dep-gate</text>
+    <text x="22" y="70" fill="#52525b" font-size="13.5">Dependency &amp; license vulnerability gate</text>
+    <circle cx="27" cy="120" r="5.5" fill="#3178C6"/>
+    <text x="40" y="124" fill="#52525b" font-size="13">TypeScript</text>
+    <rect x="150" y="106" width="128" height="26" rx="13" fill="#6366f1" fill-opacity=".10" stroke="#6366f1" stroke-opacity=".25"/>
+    <text x="214" y="123" fill="#4338ca" font-size="12" text-anchor="middle">OSV · CVSS</text>
+  </g>
+  <g transform="translate(350,200)">
+    <rect width="300" height="150" rx="18" fill="#ffffff" fill-opacity=".85" stroke="#000000" stroke-opacity=".07"/>
+    <text x="22" y="42" fill="#1d1d1f" font-size="21" font-weight="600">diffguard</text>
+    <text x="22" y="70" fill="#52525b" font-size="13.5">Secure code review for git diffs</text>
+    <circle cx="27" cy="120" r="5.5" fill="#3178C6"/>
+    <text x="40" y="124" fill="#52525b" font-size="13">TypeScript</text>
+    <rect x="150" y="106" width="128" height="26" rx="13" fill="#6366f1" fill-opacity=".10" stroke="#6366f1" stroke-opacity=".25"/>
+    <text x="214" y="123" fill="#4338ca" font-size="12" text-anchor="middle">36 CWE rules</text>
+  </g>
+  <g transform="translate(675,200)">
+    <rect width="300" height="150" rx="18" fill="#ffffff" fill-opacity=".85" stroke="#000000" stroke-opacity=".07"/>
+    <text x="22" y="42" fill="#1d1d1f" font-size="21" font-weight="600">secops-pipeline</text>
+    <text x="22" y="70" fill="#52525b" font-size="13.5">Reusable CI security policy gate</text>
+    <circle cx="27" cy="120" r="5.5" fill="#3178C6"/>
+    <text x="40" y="124" fill="#52525b" font-size="13">TypeScript</text>
+    <rect x="150" y="106" width="128" height="26" rx="13" fill="#6366f1" fill-opacity=".10" stroke="#6366f1" stroke-opacity=".25"/>
+    <text x="214" y="123" fill="#4338ca" font-size="12" text-anchor="middle">fails closed</text>
+  </g>
+</svg>
