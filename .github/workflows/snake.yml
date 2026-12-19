@@ -1,8 +1,8 @@
-name: github snake
+name: Generate contribution snake
 
 on:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "17 3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -11,16 +11,19 @@ permissions:
 jobs:
   generate:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: Platane/snk/svg-only@v3
+      - name: Generate contribution snake
+        uses: Platane/snk@v3
         with:
-          github_user_name: ${{ github.repository_owner }}
+          github_user_name: joshua-shane
           outputs: |
-            github-snake.svg?palette=github-dark&color_snake=38bdf8&color_background=0d1117
-
-      - uses: EndBug/add-and-commit@v9
+            dist/github-contribution-grid-snake.svg
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+      - name: Publish generated SVG
+        uses: crazy-max/ghaction-github-pages@v4
         with:
-          add: github-snake.svg
-          message: "chore: update contribution snake"
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
