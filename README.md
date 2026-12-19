@@ -61,14 +61,21 @@ Currently exploring AI-powered detection and explainable automation for financia
 
 ## Featured work
 
-| Project | Outcome | Stack |
-|---|---|---|
-| [**risklens**](https://github.com/joshua-shane/risklens) | Explainable real-time UPI fraud &amp; risk scoring | Python · FastAPI · XGBoost · SHAP |
-| [**sbom-forge**](https://github.com/joshua-shane/sbom-forge) | Deterministic SBOMs (CycloneDX, SPDX) from 7 ecosystems | TypeScript |
-| [**rulescope**](https://github.com/joshua-shane/rulescope) | Syntax-tree SAST with safe/unsafe proof fixtures | TypeScript · tree-sitter |
-| [**dep-gate**](https://github.com/joshua-shane/dep-gate) | Dependency &amp; license vulnerability gate from OSV.dev | TypeScript |
-| [**diffguard**](https://github.com/joshua-shane/diffguard) | Secure code review for git diffs, added-lines only | TypeScript |
-| [**secops-pipeline**](https://github.com/joshua-shane/secops-pipeline) | Reusable CI policy gate that fails closed | TypeScript · Actions |
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/projects-light.svg">
+  <img src="assets/projects-light.svg" width="96%" alt="Featured projects: risklens, sbom-forge, rulescope, dep-gate, diffguard and secops-pipeline"/>
+</picture>
+
+</div>
+
+<div align="center">
+
+[Browse all repositories →](https://github.com/joshua-shane?tab=repositories)
+
+</div>
 
 <div align="center">
 
