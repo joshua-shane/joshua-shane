@@ -28,13 +28,16 @@ const repos = (await (await getList(`/users/${USER}/repos?per_page=100&type=publ
 
 let stars = 0, forks = 0, commits = 0;
 const langBytes = {};
+const repoCommits = [];
 for (const r of repos) {
   stars += r.stargazers_count;
   forks += r.forks_count;
   try {
     const c = await getPub(`/repos/${r.full_name}/commits?per_page=1`);
     const last = (c.headers.get("link") || "").match(/page=(\d+)>; rel="last"/);
-    commits += last ? Number(last[1]) : 0;
+    const rc = last ? Number(last[1]) : 0;
+    commits += rc;
+    if (rc > 0) repoCommits.push({ name: r.name, commits: rc });
     const langs = await (await getPub(`/repos/${r.full_name}/languages`)).json();
     for (const [k, v] of Object.entries(langs)) langBytes[k] = (langBytes[k] || 0) + v;
   } catch (err) {
@@ -82,6 +85,44 @@ ${ring(800, stars, 10, "STARS", theme)}
 const { writeFileSync, readFileSync } = await import("node:fs");
 writeFileSync("assets/stats-dark.svg", svg("dark"));
 writeFileSync("assets/stats-light.svg", svg("light"));
+
+// commits-by-repository activity chart (top 8), same real data
+const esc = (s) => s.replace(/&/g, "&amp;");
+const topRepos = repoCommits.sort((a, b) => b.commits - a.commits).slice(0, 8);
+const activity = (theme) => {
+  const t = theme === "dark"
+    ? { lbl: "#d4d4d8", val: "#a1a1aa", track: `fill="#ffffff" fill-opacity=".06"`, head: "#f5f5f7", g: ["#6366f1", "#22d3ee", "#d946ef"] }
+    : { lbl: "#3a3a3c", val: "#6e6e73", track: `fill="#000000" fill-opacity=".05"`, head: "#1d1d1f", g: ["#6366f1", "#0891b2", "#c026d3"] };
+  const max = Math.max(1, ...topRepos.map((r) => r.commits));
+  const x0 = 170, maxW = 680, rowH = 30, gap = 14, top = 54;
+  const H = top + topRepos.length * (rowH + gap) + 16;
+  let body = "";
+  topRepos.forEach((r, i) => {
+    const y = top + i * (rowH + gap);
+    const w = Math.max(6, Math.round((r.commits / max) * maxW));
+    body += `  <text x="150" y="${y + 20}" text-anchor="end" fill="${t.lbl}" font-size="15">${esc(r.name)}</text>\n`
+      + `  <rect x="${x0}" y="${y}" width="${maxW}" height="${rowH}" rx="8" ${t.track}/>\n`
+      + `  <rect class="bar d${i}" x="${x0}" y="${y}" width="${w}" height="${rowH}" rx="8" fill="url(#g)"/>\n`
+      + `  <text x="${x0 + w + 12}" y="${y + 20}" fill="${t.val}" font-size="14">${r.commits}</text>\n`;
+  });
+  const delays = topRepos.map((_, i) => `.d${i}{animation-delay:${(i * 0.09).toFixed(2)}s}`).join("");
+  const desc = topRepos.map((r) => `${r.name} ${r.commits}`).join(", ");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="${H}" viewBox="0 0 1000 ${H}" role="img" aria-labelledby="t d">
+  <title id="t">Commits by repository</title>
+  <desc id="d">Top repositories by commit count: ${desc}.</desc>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${t.g[0]}"/><stop offset=".5" stop-color="${t.g[1]}"/><stop offset="1" stop-color="${t.g[2]}"/></linearGradient>
+    <style>text{font-family:-apple-system,'SF Pro Display',Inter,Helvetica,Arial,sans-serif}
+    .bar{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);animation:grow 1.2s cubic-bezier(.2,.7,.2,1) both}
+    ${delays}
+    @keyframes grow{to{transform:scaleX(1)}}
+    @media (prefers-reduced-motion: reduce){.bar{transform:scaleX(1);animation:none}}</style>
+  </defs>
+  <text x="150" y="30" text-anchor="end" fill="${t.head}" font-size="16" font-weight="600">Commits</text>
+${body}</svg>
+`;
+};
+writeFileSync("assets/activity-dark.svg", activity("dark"));
+writeFileSync("assets/activity-light.svg", activity("light"));
 
 const recent = repos.slice(0, 4).map((r) => {
   const d = (r.pushed_at || "").slice(0, 10);
