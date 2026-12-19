@@ -8,6 +8,12 @@
 
 </div>
 
+<div align="center">
+
+**[▶ View the live portfolio →](https://joshua-shane-3329rcqlvw6.qoder.website)**
+
+</div>
+
 I'm **Joshua Shane** — a cybersecurity enthusiast &amp; AI developer building practical, privacy-first security tools, with a focus on fintech and digital payment security: original security tooling, explainable fraud detection, and privacy-first prototypes — tested, deterministic, and CI-ready.
 
 <div align="center">
