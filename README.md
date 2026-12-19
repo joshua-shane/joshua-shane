@@ -25,16 +25,13 @@ Most of my work is **zero-runtime-dependency, deterministic security tooling** i
 ## GitHub analytics
 
 <table align="center">
-  <tr>
-    <td><img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=joshua-shane&theme=github_dark" alt="profile details"/></td>
-  </tr>
+  <tr><td colspan="2"><img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=joshua-shane&theme=github_dark" alt="profile details"/></td></tr>
   <tr>
     <td><img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=joshua-shane&theme=github_dark" alt="stats"/></td>
-    <td><img src="https://github-profile-summary-cards.vercel.app/api/cards/productivity-time?username=joshua-shane&theme=github_dark" alt="productivity"/></td>
+    <td><img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=joshua-shane&theme=github_dark" alt="commit language"/></td>
   </tr>
   <tr>
-    <td><img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=joshua-shane&theme=github_dark" alt="repos per language"/></td>
-    <td><img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=joshua-shane&theme=github_dark" alt="commit language"/></td>
+    <td colspan="2" align="center"><img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=joshua-shane&theme=github_dark" alt="repos per language"/></td>
   </tr>
 </table>
 
@@ -43,14 +40,6 @@ Most of my work is **zero-runtime-dependency, deterministic security tooling** i
 <div align="center">
 
 ![Contribution graph](https://ghchart.rshah.org/2EA043/joshua-shane)
-
-</div>
-
-### Trophies
-
-<div align="center">
-
-![Trophies](https://github-profile-trophy.vercel.app/?username=joshua-shane&theme=github_dark&no-frame=true&no-bg=true&margin-w=6&column=7)
 
 </div>
 
@@ -102,6 +91,6 @@ Most of my work is **zero-runtime-dependency, deterministic security tooling** i
 
 <div align="center">
 
-<sub>Profile is fully dynamic — analytics, heatmap, trophies and the snake regenerate automatically via GitHub Actions.</sub>
+<sub>Analytics, heatmap and the snake regenerate automatically via GitHub Actions.</sub>
 
 </div>
