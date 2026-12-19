@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="t d">
   <title id="t">Joshua Shane — Cybersecurity and Fintech</title>
-  <desc id="d">A calm liquid gradient hero with the name Joshua Shane and the line: Building calm, secure software for the systems that move money.</desc>
+  <desc id="d">A calm liquid gradient hero with the name Joshua Shane and the tagline: Cybersecurity and AI developer building practical, privacy-first security tools.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0a0a0f"/><stop offset="1" stop-color="#12121c"/>
@@ -36,6 +36,6 @@
   <g class="n" text-anchor="middle">
     <text class="fade" x="600" y="150" fill="#a1a1aa" font-size="20" letter-spacing="7">CYBERSECURITY &#215; FINTECH</text>
     <text class="fade" x="600" y="230" fill="url(#name)" font-size="88" font-weight="600" letter-spacing="-1.5">Joshua Shane</text>
-    <text class="fade2" x="600" y="286" fill="#c7c7cc" font-size="24" font-weight="400">Building calm, secure software for the systems that move money.</text>
+    <text class="fade2" x="600" y="286" fill="#c7c7cc" font-size="22" font-weight="400">Cybersecurity &amp; AI developer building practical, privacy-first security tools.</text>
   </g>
 </svg>
