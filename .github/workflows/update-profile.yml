@@ -39,7 +39,8 @@ jobs:
           if [ -n "$(git status --porcelain assets/stats-dark.svg assets/stats-light.svg README.md)" ]; then
             git add assets/stats-dark.svg assets/stats-light.svg README.md
             git commit -m "chore: refresh profile stats + activity [skip ci]"
-            git push
+            git -c pull.rebase=true pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           else
             echo "No changes."
           fi
