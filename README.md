@@ -13,6 +13,12 @@
 
 ---
 
+## About
+
+Cybersecurity enthusiast and AI developer focused on building practical security solutions, intelligent automation, and privacy-first systems. Exploring penetration testing, Red Team operations, vulnerability research, and AI-powered security tools.
+
+---
+
 ## What I do
 
 I care about the unglamorous layer of software: the linters, gates, and scanners that make a pipeline actually trustworthy. Most of my work is **zero-runtime-dependency, deterministic security tooling** in TypeScript that outputs SARIF so it drops straight into CI. On the fintech side I build **explainable** risk models — no black boxes, auditable decisions.
