@@ -13,6 +13,16 @@ I'm **Joshua Shane** — a cybersecurity enthusiast &amp; AI developer building 
 <div align="center">
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/intro-pills-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/intro-pills-light.svg">
+  <img src="assets/intro-pills-light.svg" width="80%" alt="Core languages: TypeScript, Python, JavaScript, Go"/>
+</picture>
+
+</div>
+
+<div align="center">
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg">
   <img src="assets/divider-light.svg" width="100%" alt=""/>
@@ -94,7 +104,19 @@ Currently exploring AI-powered detection and explainable automation for financia
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg">
-  <img src="assets/stats-light.svg" width="92%" alt="GitHub statistics: 13 repositories, 58 commits, and language share across TypeScript, JavaScript and Python."/>
+  <img src="assets/stats-light.svg" width="92%" alt="GitHub statistics: 13 repositories, 71 commits, 1 star."/>
+</picture>
+
+</div>
+
+## Activity
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg">
+  <img src="assets/activity-light.svg" width="92%" alt="Commits by repository: risklens 16, secops-pipeline 7, Nextraf 7, secretguard 6, dep-gate 6, rulescope 5, iac-guard 5, vaultlite 4."/>
 </picture>
 
 </div>
