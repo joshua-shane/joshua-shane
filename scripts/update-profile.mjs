@@ -3,7 +3,10 @@
 // GITHUB_TOKEN is optional (raises rate limits); all data shown is public.
 const USER = process.env.PROFILE_USER || "joshua-shane";
 const API = process.env.GITHUB_API_URL || "https://api.github.com";
-const TOKEN = process.env.GITHUB_TOKEN || "";
+// Public data only. The ephemeral Actions GITHUB_TOKEN is repo-scoped and 404s on
+// sibling repos, so it is intentionally NOT used here. Optionally set PROFILE_TOKEN
+// (a PAT) to raise rate limits; unauthenticated (~60 req/hr) is enough for one run.
+const TOKEN = process.env.PROFILE_TOKEN || "";
 const H = {
   "User-Agent": "profile-updater",
   "Accept": "application/vnd.github+json",
