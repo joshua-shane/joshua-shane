@@ -1,44 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="422" viewBox="0 0 1000 422" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="70" viewBox="0 0 1000 70" role="img" aria-labelledby="t d">
   <title id="t">Commits by repository</title>
-  <desc id="d">Top repositories by commit count: risklens 16, secops-pipeline 7, Nextraf 7, dep-gate 6, secretguard 6, rulescope 5, iac-guard 5, diffguard 4.</desc>
+  <desc id="d">Top repositories by commit count: .</desc>
   <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6366f1"/><stop offset=".5" stop-color="#0891b2"/><stop offset="1" stop-color="#c026d3"/></linearGradient>
     <style>text{font-family:-apple-system,'SF Pro Display',Inter,Helvetica,Arial,sans-serif}
     .bar{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);animation:grow 1.2s cubic-bezier(.2,.7,.2,1) both}
-    .d0{animation-delay:0.00s}.d1{animation-delay:0.09s}.d2{animation-delay:0.18s}.d3{animation-delay:0.27s}.d4{animation-delay:0.36s}.d5{animation-delay:0.45s}.d6{animation-delay:0.54s}.d7{animation-delay:0.63s}
+    
     @keyframes grow{to{transform:scaleX(1)}}
     @media (prefers-reduced-motion: reduce){.bar{transform:scaleX(1);animation:none}}</style>
   </defs>
   <text x="150" y="30" text-anchor="end" fill="#1d1d1f" font-size="16" font-weight="600">Commits</text>
-  <text x="150" y="74" text-anchor="end" fill="#3a3a3c" font-size="15">risklens</text>
-  <rect x="170" y="54" width="680" height="30" rx="8" fill="#000000" fill-opacity=".05"/>
-  <rect class="bar d0" x="170" y="54" width="680" height="30" rx="8" fill="url(#g)"/>
-  <text x="862" y="74" fill="#6e6e73" font-size="14">16</text>
-  <text x="150" y="118" text-anchor="end" fill="#3a3a3c" font-size="15">secops-pipeline</text>
-  <rect x="170" y="98" width="680" height="30" rx="8" fill="#000000" fill-opacity=".05"/>
-  <rect class="bar d1" x="170" y="98" width="298" height="30" rx="8" fill="url(#g)"/>
-  <text x="480" y="118" fill="#6e6e73" font-size="14">7</text>
-  <text x="150" y="162" text-anchor="end" fill="#3a3a3c" font-size="15">Nextraf</text>
-  <rect x="170" y="142" width="680" height="30" rx="8" fill="#000000" fill-opacity=".05"/>
-  <rect class="bar d2" x="170" y="142" width="298" height="30" rx="8" fill="url(#g)"/>
-  <text x="480" y="162" fill="#6e6e73" font-size="14">7</text>
-  <text x="150" y="206" text-anchor="end" fill="#3a3a3c" font-size="15">dep-gate</text>
-  <rect x="170" y="186" width="680" height="30" rx="8" fill="#000000" fill-opacity=".05"/>
-  <rect class="bar d3" x="170" y="186" width="255" height="30" rx="8" fill="url(#g)"/>
-  <text x="437" y="206" fill="#6e6e73" font-size="14">6</text>
-  <text x="150" y="250" text-anchor="end" fill="#3a3a3c" font-size="15">secretguard</text>
-  <rect x="170" y="230" width="680" height="30" rx="8" fill="#000000" fill-opacity=".05"/>
-  <rect class="bar d4" x="170" y="230" width="255" height="30" rx="8" fill="url(#g)"/>
-  <text x="437" y="250" fill="#6e6e73" font-size="14">6</text>
-  <text x="150" y="294" text-anchor="end" fill="#3a3a3c" font-size="15">rulescope</text>
-  <rect x="170" y="274" width="680" height="30" rx="8" fill="#000000" fill-opacity=".05"/>
-  <rect class="bar d5" x="170" y="274" width="213" height="30" rx="8" fill="url(#g)"/>
-  <text x="395" y="294" fill="#6e6e73" font-size="14">5</text>
-  <text x="150" y="338" text-anchor="end" fill="#3a3a3c" font-size="15">iac-guard</text>
-  <rect x="170" y="318" width="680" height="30" rx="8" fill="#000000" fill-opacity=".05"/>
-  <rect class="bar d6" x="170" y="318" width="213" height="30" rx="8" fill="url(#g)"/>
-  <text x="395" y="338" fill="#6e6e73" font-size="14">5</text>
-  <text x="150" y="382" text-anchor="end" fill="#3a3a3c" font-size="15">diffguard</text>
-  <rect x="170" y="362" width="680" height="30" rx="8" fill="#000000" fill-opacity=".05"/>
-  <rect class="bar d7" x="170" y="362" width="170" height="30" rx="8" fill="url(#g)"/>
-  <text x="352" y="382" fill="#6e6e73" font-size="14">4</text>
 </svg>
