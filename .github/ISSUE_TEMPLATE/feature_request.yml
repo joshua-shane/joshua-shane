@@ -1,0 +1,10 @@
+name: Feature request
+description: Suggest an improvement to the profile or its automation
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: What would you like to add or improve, and why?
+    validations: { required: true }
