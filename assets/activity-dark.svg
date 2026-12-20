@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="422" viewBox="0 0 1000 422" role="img" aria-labelledby="t d">
   <title id="t">Commits by repository</title>
-  <desc id="d">Top repositories by commit count: risklens 16, secops-pipeline 7, Nextraf 7, secretguard 6, dep-gate 6, rulescope 5, iac-guard 5, vaultlite 4.</desc>
+  <desc id="d">Top repositories by commit count: risklens 16, secops-pipeline 7, Nextraf 7, dep-gate 6, secretguard 6, rulescope 5, iac-guard 5, diffguard 4.</desc>
   <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6366f1"/><stop offset=".5" stop-color="#22d3ee"/><stop offset="1" stop-color="#d946ef"/></linearGradient>
     <style>text{font-family:-apple-system,'SF Pro Display',Inter,Helvetica,Arial,sans-serif}
     .bar{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);animation:grow 1.2s cubic-bezier(.2,.7,.2,1) both}
@@ -21,11 +21,11 @@
   <rect x="170" y="142" width="680" height="30" rx="8" fill="#ffffff" fill-opacity=".06"/>
   <rect class="bar d2" x="170" y="142" width="298" height="30" rx="8" fill="url(#g)"/>
   <text x="480" y="162" fill="#a1a1aa" font-size="14">7</text>
-  <text x="150" y="206" text-anchor="end" fill="#d4d4d8" font-size="15">secretguard</text>
+  <text x="150" y="206" text-anchor="end" fill="#d4d4d8" font-size="15">dep-gate</text>
   <rect x="170" y="186" width="680" height="30" rx="8" fill="#ffffff" fill-opacity=".06"/>
   <rect class="bar d3" x="170" y="186" width="255" height="30" rx="8" fill="url(#g)"/>
   <text x="437" y="206" fill="#a1a1aa" font-size="14">6</text>
-  <text x="150" y="250" text-anchor="end" fill="#d4d4d8" font-size="15">dep-gate</text>
+  <text x="150" y="250" text-anchor="end" fill="#d4d4d8" font-size="15">secretguard</text>
   <rect x="170" y="230" width="680" height="30" rx="8" fill="#ffffff" fill-opacity=".06"/>
   <rect class="bar d4" x="170" y="230" width="255" height="30" rx="8" fill="url(#g)"/>
   <text x="437" y="250" fill="#a1a1aa" font-size="14">6</text>
@@ -37,7 +37,7 @@
   <rect x="170" y="318" width="680" height="30" rx="8" fill="#ffffff" fill-opacity=".06"/>
   <rect class="bar d6" x="170" y="318" width="213" height="30" rx="8" fill="url(#g)"/>
   <text x="395" y="338" fill="#a1a1aa" font-size="14">5</text>
-  <text x="150" y="382" text-anchor="end" fill="#d4d4d8" font-size="15">vaultlite</text>
+  <text x="150" y="382" text-anchor="end" fill="#d4d4d8" font-size="15">diffguard</text>
   <rect x="170" y="362" width="680" height="30" rx="8" fill="#ffffff" fill-opacity=".06"/>
   <rect class="bar d7" x="170" y="362" width="170" height="30" rx="8" fill="url(#g)"/>
   <text x="352" y="382" fill="#a1a1aa" font-size="14">4</text>
