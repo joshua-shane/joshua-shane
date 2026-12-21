@@ -127,6 +127,18 @@ Currently exploring AI-powered detection and explainable automation for financia
 
 </div>
 
+## Contribution calendar
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contributions-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/contributions-light.svg">
+  <img src="assets/contributions-light.svg" width="96%" alt="GitHub contribution calendar for the last 12 months"/>
+</picture>
+
+</div>
+
 ## Latest activity
 
 <!--ACTIVITY:START-->

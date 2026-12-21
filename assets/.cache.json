@@ -1,0 +1,18 @@
+{
+  "commits": {
+    "risklens": 16,
+    "secops-pipeline": 7,
+    "Nextraf": 7,
+    "secretguard": 6,
+    "dep-gate": 6,
+    "rulescope": 5,
+    "iac-guard": 5,
+    "vaultlite": 4,
+    "sbom-forge": 4,
+    "diffguard": 4,
+    "securekit": 3,
+    "swasthyasetu": 2,
+    "apiseclint": 2
+  },
+  "updatedAt": "2026-12-20T00:00:00.000Z"
+}
