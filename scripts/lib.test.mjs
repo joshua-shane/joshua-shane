@@ -1,7 +1,7 @@
 // Unit tests for the pure profile helpers. Run: node --test scripts/lib.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { computeLangShares, statsSVG, activitySVG, activityBlock } from "./lib.mjs";
+import { computeLangShares, statsSVG, activitySVG, activityBlock, applyCommitCache } from "./lib.mjs";
 
 const looksLikeSvg = (s) => s.trimStart().startsWith("<svg") && s.trimEnd().endsWith("</svg>");
 
@@ -49,3 +49,25 @@ test("activityBlock wraps markdown in stable markers", () => {
   assert.ok(md.endsWith("<!--ACTIVITY:END-->"));
   assert.match(md, /\[risklens\]\(https:\/\/github\.com\/joshua-shane\/risklens\)/);
 });
+
+test("applyCommitCache keeps last-known-good values on failure", () => {
+  const cache = { risklens: 16, "dep-gate": 6 };
+  const { effective, cache: next } = applyCommitCache(
+    [{ name: "risklens", commits: null }, { name: "dep-gate", commits: 7 }, { name: "new-repo", commits: 3 }],
+    cache,
+  );
+  assert.deepEqual(effective, [
+    { name: "risklens", commits: 16 }, // fallback to cache
+    { name: "dep-gate", commits: 7 },   // fresh wins
+    { name: "new-repo", commits: 3 },   // new value
+  ]);
+  assert.equal(next.risklens, 16);
+  assert.equal(next["dep-gate"], 7);
+  assert.equal(next["new-repo"], 3);
+});
+
+test("applyCommitCache yields 0 when neither fresh nor cached", () => {
+  const { effective } = applyCommitCache([{ name: "ghost", commits: null }], {});
+  assert.deepEqual(effective, [{ name: "ghost", commits: 0 }]);
+});
+
