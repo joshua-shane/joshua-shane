@@ -1,7 +1,7 @@
 // Unit tests for the pure profile helpers. Run: node --test scripts/lib.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { computeLangShares, statsSVG, activitySVG, activityBlock, applyCommitCache } from "./lib.mjs";
+import { computeLangShares, statsSVG, activitySVG, activityBlock, applyCommitCache, contributionCalendarSVG } from "./lib.mjs";
 
 const looksLikeSvg = (s) => s.trimStart().startsWith("<svg") && s.trimEnd().endsWith("</svg>");
 
@@ -70,4 +70,15 @@ test("applyCommitCache yields 0 when neither fresh nor cached", () => {
   const { effective } = applyCommitCache([{ name: "ghost", commits: null }], {});
   assert.deepEqual(effective, [{ name: "ghost", commits: 0 }]);
 });
+
+test("contributionCalendarSVG renders one cell per day with totals", () => {
+  const days = Array.from({ length: 21 }, (_, i) => ({ d: `2026-01-${String(i + 1).padStart(2, "0")}`, c: i % 12 }));
+  const svg = contributionCalendarSVG(days, "dark");
+  assert.ok(looksLikeSvg(svg));
+  assert.equal((svg.match(/class="cell/g) || []).length, 21);
+  assert.ok(!/NaN|undefined|\[object/.test(svg));
+  const total = days.reduce((s, d) => s + d.c, 0);
+  assert.ok(svg.includes(`${total} contributions`));
+});
+
 

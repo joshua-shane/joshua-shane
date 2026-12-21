@@ -2,7 +2,7 @@
 // Dependency-free (Node 18+ global fetch). Only api.github.com is used.
 // Public data: the repo-scoped Actions GITHUB_TOKEN 404s on sibling repos, so sibling
 // reads go unauthenticated (or via an optional PROFILE_TOKEN PAT). Failures are graceful.
-import { statsSVG, activitySVG, activityBlock, applyCommitCache } from "./lib.mjs";
+import { statsSVG, activitySVG, activityBlock, applyCommitCache, contributionCalendarSVG } from "./lib.mjs";
 
 const USER = process.env.PROFILE_USER || "joshua-shane";
 const API = process.env.GITHUB_API_URL || "https://api.github.com";
@@ -65,6 +65,26 @@ writeFileSync("assets/stats-light.svg", statsSVG({ commits, repos: repos.length,
 writeFileSync("assets/activity-dark.svg", activitySVG(repoCommits, "dark"));
 writeFileSync("assets/activity-light.svg", activitySVG(repoCommits, "light"));
 writeFileSync("assets/.cache.json", JSON.stringify({ commits: nextCache, updatedAt: new Date().toISOString() }, null, 2) + "\n");
+
+// Contribution calendar needs the user's GraphQL scope; only refresh when a PAT is provided.
+if (PAT) {
+  try {
+    const res = await fetch(`${API}/graphql`, {
+      method: "POST",
+      headers: { ...hdr(PAT), "Content-Type": "application/json" },
+      body: JSON.stringify({ query: `query{user(login:"${USER}"){contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}` }),
+    });
+    const j = await res.json();
+    const weeks = j?.data?.user?.contributionsCollection?.contributionCalendar?.weeks;
+    if (weeks) {
+      const days = weeks.flatMap((w) => w.contributionDays.map((d) => ({ d: d.date, c: d.contributionCount })));
+      writeFileSync("assets/contributions-dark.svg", contributionCalendarSVG(days, "dark"));
+      writeFileSync("assets/contributions-light.svg", contributionCalendarSVG(days, "light"));
+    } else { console.error("warn: calendar response had no weeks; leaving committed calendar"); }
+  } catch (e) { console.error("warn: contribution calendar skipped:", e.message); }
+} else {
+  console.log("no PROFILE_TOKEN: keeping committed contribution calendar");
+}
 
 try {
   const md = readFileSync("README.md", "utf8");

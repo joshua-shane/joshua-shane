@@ -105,3 +105,46 @@ export function activityBlock(recentRepos) {
     `- **[${r.name}](https://github.com/${r.full_name})** — ${r.language || "n/a"} · updated ${(r.pushed_at || "").slice(0, 10)}`);
   return `<!--ACTIVITY:START-->\n${lines.join("\n")}\n<!--ACTIVITY:END-->`;
 }
+
+// Self-hosted GitHub-style contribution calendar. days: [{ d:"YYYY-MM-DD", c:number }]
+// ordered column-major (week by week, Sun..Sat). No third-party service.
+export function contributionCalendarSVG(days, theme = "dark") {
+  const ramp = theme === "dark"
+    ? ["#16161d", "#312a55", "#4c3a8c", "#7c5cd6", "#c084fc"]
+    : ["#eaeef2", "#d6c9f5", "#b794f0", "#8b5cf6", "#6d28d9"];
+  const ink = theme === "dark" ? "#c7c7cc" : "#57606a";
+  const lvl = (c) => c <= 0 ? 0 : c <= 3 ? 1 : c <= 6 ? 2 : c <= 9 ? 3 : 4;
+  const pitch = 14, size = 11, left = 34, top = 30;
+  const weeks = Math.ceil(days.length / 7);
+  const W = left + weeks * pitch + 10;
+  const H = top + 7 * pitch + 34;
+  let cells = "";
+  days.forEach((day, i) => {
+    const col = Math.floor(i / 7), row = i % 7;
+    const x = left + col * pitch, y = top + row * pitch;
+    cells += `<rect class="cell w${col}" x="${x}" y="${y}" width="${size}" height="${size}" rx="2" fill="${ramp[lvl(day.c)]}"><title>${day.d}: ${day.c}</title></rect>`;
+  });
+  const delays = Array.from({ length: weeks }, (_, i) => `.w${i}{animation-delay:${(i * 0.012).toFixed(3)}s}`).join("");
+  const total = days.reduce((s, d) => s + d.c, 0);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="t d">
+  <title id="t">Contribution calendar</title>
+  <desc id="d">${total} contributions across the last year.</desc>
+  <style>text{font-family:${FONT};font-size:11px;fill:${ink}}
+    .cell{transform-box:fill-box;transform-origin:center;animation:pop .4s ease-out both}
+    ${delays}
+    @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+    @media (prefers-reduced-motion: reduce){.cell{animation:none}}</style>
+  <text x="${left}" y="18">${total} contributions · last 12 months</text>
+  <text x="0" y="${top + 1 * pitch + 9}">Mon</text>
+  <text x="0" y="${top + 3 * pitch + 9}">Wed</text>
+  <text x="0" y="${top + 5 * pitch + 9}">Fri</text>
+  ${cells}
+  <g>
+    <text x="${left}" y="${top + 7 * pitch + 16}">Less</text>
+    ${ramp.map((c, k) => `<rect x="${left + 40 + k * 15}" y="${top + 7 * pitch + 7}" width="${size}" height="${size}" rx="2" fill="${c}"/>`).join("")}
+    <text x="${left + 40 + 5 * 15 + 4}" y="${top + 7 * pitch + 16}">More</text>
+  </g>
+</svg>
+`;
+}
+
