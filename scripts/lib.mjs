@@ -8,6 +8,25 @@ export function computeLangShares(langBytes, limit = 3) {
   return entries.map(([name, v]) => ({ name, pct: Math.round((v / total) * 100) }));
 }
 
+// Resolve per-repo commit counts against a previous cache so a transient API
+// failure (403/429) keeps the last known-good value instead of dropping to 0.
+// results: [{ name, commits: number|null }]  cache: { [name]: number }
+// Returns { effective: [{ name, commits }], cache: {...}, changed: boolean }.
+export function applyCommitCache(results, cache = {}) {
+  const next = { ...cache };
+  let changed = false;
+  const effective = results.map((r) => {
+    const fresh = Number.isFinite(r.commits) ? r.commits : null;
+    if (fresh !== null) {
+      if (next[r.name] !== fresh) { next[r.name] = fresh; changed = true; }
+      return { name: r.name, commits: fresh };
+    }
+    // fetch failed: reuse cached value if we have one, else 0
+    return { name: r.name, commits: Number.isFinite(next[r.name]) ? next[r.name] : 0 };
+  });
+  return { effective, cache: next, changed };
+}
+
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 const PALETTE = {
