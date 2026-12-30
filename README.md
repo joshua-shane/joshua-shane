@@ -108,27 +108,27 @@ Currently exploring AI-powered detection and explainable automation for financia
 
 </div>
 
-## GitHub Analytics
+## <code>05 // GITHUB ANALYTICS</code>
 
 <table width="100%">
   <tr>
     <td width="50%" valign="top">
       <code>01 // CORE TELEMETRY</code><br/><br/>
-      <img src="https://github-readme-stats.vercel.app/api?username=joshua-shane&show_icons=true&hide_border=true&bg_color=0d1117&title_color=0A84FF&icon_color=0A84FF&text_color=a1a1aa&ring_color=0A84FF&custom_title=Core%20Telemetry&count_private=true" width="100%" alt="GitHub stats"/>
+      <img src="assets/telemetry.svg" width="100%" alt="Core Telemetry"/>
     </td>
     <td width="50%" valign="top">
       <code>02 // COMMIT STREAK</code><br/><br/>
-      <img src="https://streak-stats.demolab.com?user=joshua-shane&hide_border=true&background=0d1117&stroke=27272a&ring=0A84FF&fire=0A84FF&currStreakLabel=0A84FF&sideLabels=a1a1aa&dates=71717a" width="100%" alt="Commit streak"/>
+      <img src="https://streak-stats.demolab.com?user=joshua-shane&hide_border=true&background=0a0a0c&stroke=27272a&ring=0A84FF&fire=0A84FF&currStreakLabel=0A84FF&currStreakNum=ffffff&sideNums=ffffff&sideLabels=a1a1aa&dates=71717a" width="100%" alt="Commit streak"/>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <code>03 // LANGUAGE MATRIX</code><br/><br/>
-      <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=joshua-shane&layout=compact&hide_border=true&bg_color=0d1117&title_color=0A84FF&text_color=a1a1aa&custom_title=Top%20Languages" width="100%" alt="Top languages"/>
+      <img src="assets/languages.svg" width="100%" alt="Top Languages"/>
     </td>
     <td width="50%" valign="top">
-      <code>04 // ACTIVITY VELOCITY</code><br/><br/>
-      <img src="https://github-readme-activity-graph.vercel.app/graph?username=joshua-shane&bg_color=0d1117&color=a1a1aa&line=0A84FF&point=f5f5f7&area=true&area_color=0A84FF&hide_border=true&custom_title=Commit%20Velocity" width="100%" alt="Activity graph"/>
+      <code>04 // 31-DAY ACTIVITY</code><br/><br/>
+      <img src="https://github-readme-activity-graph.vercel.app/graph?username=joshua-shane&bg_color=0a0a0c&color=a1a1aa&line=0A84FF&point=ffffff&area=true&area_color=0A84FF&hide_border=true&custom_title=COMMIT%20VELOCITY" width="100%" alt="Activity graph"/>
     </td>
   </tr>
 </table>
