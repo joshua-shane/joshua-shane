@@ -13,7 +13,7 @@ from xml.sax.saxutils import escape
 
 BG = "#0a0a0c"
 FRAME = "#27272a"
-ACCENT = "#ffffff"
+ACCENT = "#9FEF00"
 TEXT = "#f4f4f5"
 MUTED = "#71717a"
 DIM = "#a1a1aa"
