@@ -18,7 +18,7 @@
   <text x="170" y="82" fill="#8b949e" class="mono" font-size="9">REVIEW</text>
   <text x="292" y="82" fill="#8b949e" class="mono" font-size="9">BLOCK</text>
   <path d="M 36 96 L 70 92 L 104 94 L 140 86 L 176 90 L 212 78 L 248 82" stroke="#0A84FF" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
-  <text x="20" y="150" fill="#e6edf3" class="mono" font-size="11"><100ms p95 decisions with SHAP reasons and</text>
+  <text x="20" y="150" fill="#e6edf3" class="mono" font-size="11">&lt;100ms p95 decisions with SHAP reasons and</text>
   <text x="20" y="168" fill="#e6edf3" class="mono" font-size="11">Merkle-tree tamper-evident audit log.</text>
   <text x="20" y="192" fill="#8b949e" class="mono" font-size="9.5">XGBoost · SHAP · Redis · FastAPI</text>
   <text x="390" y="192" text-anchor="end" fill="#0A84FF" class="mono" font-size="10">repo -&gt;</text>
