@@ -9,14 +9,13 @@ Run: python tools/make_cards.py
 from __future__ import annotations
 
 from pathlib import Path
-from xml.sax.saxutils import escape
 
-BG = "#0a0a0c"
-FRAME = "#27272a"
-ACCENT = "#ffffff"
-TEXT = "#f4f4f5"
-MUTED = "#71717a"
-DIM = "#a1a1aa"
+BG = "#0d1117"
+FRAME = "#30363d"
+ACCENT = "#0A84FF"
+TEXT = "#e6edf3"
+MUTED = "#8b949e"
+DIM = "#f5f5f7"
 
 FONT = ".mono { font-family: 'JetBrains Mono','Fira Code',ui-monospace,Consolas,monospace; }"
 
@@ -150,14 +149,14 @@ def card_svg(p: dict) -> str:
   <rect x="1" y="1" width="408" height="208" fill="{BG}" stroke="{FRAME}" stroke-width="1.5"/>
   <path d="M 1 13 L 1 1 L 13 1" fill="none" stroke="{ACCENT}" stroke-width="2"/>
   <path d="M 397 209 L 409 209 L 409 197" fill="none" stroke="{ACCENT}" stroke-width="2"/>
-  <text x="20" y="34" fill="{TEXT}" class="mono" font-size="18" font-weight="700">{escape(p['name'])}</text>
-  <rect x="330" y="18" width="60" height="20" fill="#141416" stroke="{FRAME}" stroke-width="1"/>
-  <text x="360" y="32" text-anchor="middle" fill="{TEXT}" class="mono" font-size="10">{escape(p['lang'])}</text>
-  <text x="20" y="54" fill="{MUTED}" class="mono" font-size="10" letter-spacing="1">{escape(p['tagline'])}</text>
+  <text x="20" y="34" fill="{TEXT}" class="mono" font-size="18" font-weight="700">{p['name']}</text>
+  <rect x="330" y="18" width="60" height="20" fill="#161b22" stroke="{FRAME}" stroke-width="1"/>
+  <text x="360" y="32" text-anchor="middle" fill="{ACCENT}" class="mono" font-size="10">{p['lang']}</text>
+  <text x="20" y="54" fill="{MUTED}" class="mono" font-size="10" letter-spacing="1">{p['tagline']}</text>
   {_viz(p['viz'])}
-  <text x="20" y="150" fill="{TEXT}" class="mono" font-size="11">{escape(p['desc'][0])}</text>
-  <text x="20" y="168" fill="{TEXT}" class="mono" font-size="11">{escape(p['desc'][1])}</text>
-  <text x="20" y="192" fill="{MUTED}" class="mono" font-size="9.5">{escape(p['chips'])}</text>
+  <text x="20" y="150" fill="{TEXT}" class="mono" font-size="11">{p['desc'][0]}</text>
+  <text x="20" y="168" fill="{TEXT}" class="mono" font-size="11">{p['desc'][1]}</text>
+  <text x="20" y="192" fill="{MUTED}" class="mono" font-size="9.5">{p['chips']}</text>
   <text x="390" y="192" text-anchor="end" fill="{ACCENT}" class="mono" font-size="10">repo -&gt;</text>
 </svg>"""
 
