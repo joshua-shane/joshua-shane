@@ -8,7 +8,13 @@
 
 </div>
 
-I'm **Joshua Shane** — a cybersecurity enthusiast &amp; AI developer building practical, privacy-first security tools, with a focus on fintech and digital payment security: original security tooling, explainable fraud detection, and privacy-first prototypes — tested, deterministic, and CI-ready.
+<div align="center">
+
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&pause=1100&color=0A84FF&center=true&vCenter=true&width=680&height=42&lines=Hey%2C+I%27m+Joshua+Shane.;Cybersecurity+%C3%97+Fintech+developer.;Building+security+toolchains+that+ship+tested.;Explainable+fraud+systems+%E2%80%94+ledger+to+SHAP." alt="Typing intro" />
+
+</div>
+
+Hey, I'm **Joshua** — a cybersecurity enthusiast & AI developer from Kochi, Kerala. Most of my days go into building practical, privacy-first security tools and explainable fintech systems: dependency gates and SBOM builders, fraud engines with double-entry ledgers, tamper-evident audit trails. Everything I ship comes with tests, CI, and honest READMEs. I'm a final-year CS student, currently deep in payment-security systems and detection engineering.
 
 <div align="center">
 
@@ -69,17 +75,22 @@ Currently exploring AI-powered detection and explainable automation for financia
 
 </div>
 
-## Featured work
+## Selected Work
 
-<div align="center">
+<p align="center">
+  <a href="https://github.com/joshua-shane/risklens"><img src="assets/cards/card-risklens.svg" alt="risklens — Explainable UPI Fraud Scoring" width="49%"/></a>
+  <a href="https://github.com/joshua-shane/fxguard"><img src="assets/cards/card-fxguard.svg" alt="fxguard — Secure Currency Exchange with Fraud & AML" width="49%"/></a>
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/projects-light.svg">
-  <img src="assets/projects-light.svg" width="96%" alt="Featured projects: risklens, sbom-forge, rulescope, dep-gate, diffguard and secops-pipeline"/>
-</picture>
+<p align="center">
+  <a href="https://github.com/joshua-shane/croppilot"><img src="assets/cards/card-croppilot.svg" alt="croppilot — Crop Recommendation & Yield Forecast" width="49%"/></a>
+  <a href="https://github.com/joshua-shane/Nextraf"><img src="assets/cards/card-nextraf.svg" alt="Nextraf — Offline Edge-AI Crowd & Vehicle Intelligence" width="49%"/></a>
+</p>
 
-</div>
+<p align="center">
+  <a href="https://github.com/joshua-shane/dep-gate"><img src="assets/cards/card-depgate.svg" alt="dep-gate — Dependency Vulnerability Gate" width="49%"/></a>
+  <a href="https://github.com/joshua-shane/secretguard"><img src="assets/cards/card-secretguard.svg" alt="secretguard — Format-Aware Secret Scanner" width="49%"/></a>
+</p>
 
 <div align="center">
 
@@ -97,29 +108,30 @@ Currently exploring AI-powered detection and explainable automation for financia
 
 </div>
 
-## Stats
+## GitHub Analytics
 
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg">
-  <img src="assets/stats-light.svg" width="92%" alt="GitHub statistics: 13 repositories, 71 commits, 1 star."/>
-</picture>
-
-</div>
-
-## Activity
-
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg">
-  <img src="assets/activity-light.svg" width="92%" alt="Commits by repository: risklens 16, secops-pipeline 7, Nextraf 7, secretguard 6, dep-gate 6, rulescope 5, iac-guard 5, vaultlite 4."/>
-</picture>
-
-</div>
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <code>01 // CORE TELEMETRY</code><br/><br/>
+      <img src="https://github-readme-stats.vercel.app/api?username=joshua-shane&show_icons=true&hide_border=true&bg_color=0d1117&title_color=0A84FF&icon_color=0A84FF&text_color=a1a1aa&ring_color=0A84FF&custom_title=Core%20Telemetry&count_private=true" width="100%" alt="GitHub stats"/>
+    </td>
+    <td width="50%" valign="top">
+      <code>02 // COMMIT STREAK</code><br/><br/>
+      <img src="https://streak-stats.demolab.com?user=joshua-shane&hide_border=true&background=0d1117&stroke=27272a&ring=0A84FF&fire=0A84FF&currStreakLabel=0A84FF&sideLabels=a1a1aa&dates=71717a" width="100%" alt="Commit streak"/>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <code>03 // LANGUAGE MATRIX</code><br/><br/>
+      <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=joshua-shane&layout=compact&hide_border=true&bg_color=0d1117&title_color=0A84FF&text_color=a1a1aa&custom_title=Top%20Languages" width="100%" alt="Top languages"/>
+    </td>
+    <td width="50%" valign="top">
+      <code>04 // ACTIVITY VELOCITY</code><br/><br/>
+      <img src="https://github-readme-activity-graph.vercel.app/graph?username=joshua-shane&bg_color=0d1117&color=a1a1aa&line=0A84FF&point=f5f5f7&area=true&area_color=0A84FF&hide_border=true&custom_title=Commit%20Velocity" width="100%" alt="Activity graph"/>
+    </td>
+  </tr>
+</table>
 
 ## Latest activity
 

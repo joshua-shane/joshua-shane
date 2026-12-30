@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 210" width="410" height="210">
+  <style>.mono { font-family: 'JetBrains Mono','Fira Code',ui-monospace,Consolas,monospace; }</style>
+  <rect x="1" y="1" width="408" height="208" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <path d="M 1 13 L 1 1 L 13 1" fill="none" stroke="#0A84FF" stroke-width="2"/>
+  <path d="M 397 209 L 409 209 L 409 197" fill="none" stroke="#0A84FF" stroke-width="2"/>
+  <text x="20" y="34" fill="#e6edf3" class="mono" font-size="18" font-weight="700">Nextraf</text>
+  <rect x="330" y="18" width="60" height="20" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="360" y="32" text-anchor="middle" fill="#0A84FF" class="mono" font-size="10">Python</text>
+  <text x="20" y="54" fill="#8b949e" class="mono" font-size="10" letter-spacing="1">OFFLINE EDGE-AI CROWD & VEHICLE INTELLIGENCE</text>
+  
+  <rect x="20" y="68" width="370" height="58" fill="#090c10" stroke="#30363d" stroke-width="1"/>
+  <rect x="40" y="78" width="26" height="34" fill="none" stroke="#0A84FF" stroke-width="1.5"/>
+  <rect x="76" y="82" width="24" height="30" fill="none" stroke="#0A84FF" stroke-width="1.5"/>
+  <rect x="110" y="78" width="26" height="34" fill="none" stroke="#0A84FF" stroke-width="1.5"/>
+  <text x="40" y="126" fill="#8b949e" class="mono" font-size="8">p:0.91</text>
+  <rect x="220" y="84" width="88" height="26" fill="none" stroke="#f5f5f7" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="226" y="100" fill="#f5f5f7" class="mono" font-size="9">vehicle 0.88</text>
+  <circle cx="356" cy="90" r="10" fill="none" stroke="#0A84FF" stroke-width="1.5"/>
+  <text x="356" y="94" text-anchor="middle" fill="#f5f5f7" class="mono" font-size="9">12</text>
+  <text x="340" y="122" fill="#8b949e" class="mono" font-size="8">ROI</text>
+  <text x="20" y="150" fill="#e6edf3" class="mono" font-size="11">YOLO via ExecuTorch on Raspberry Pi 5 —</text>
+  <text x="20" y="168" fill="#e6edf3" class="mono" font-size="11">counts and alerts only, never footage.</text>
+  <text x="20" y="192" fill="#8b949e" class="mono" font-size="9.5">Edge AI · Privacy-first · XNNPACK</text>
+  <text x="390" y="192" text-anchor="end" fill="#0A84FF" class="mono" font-size="10">repo -&gt;</text>
+</svg>
